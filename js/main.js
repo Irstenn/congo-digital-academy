@@ -120,9 +120,29 @@
   var ok = $('#form-ok');
   var err = $('#form-error');
 
+  // Envoie la candidature dans la table « inscriptions » de Supabase.
   function envoyerCandidature(candidature) {
-    // TODO étape base de données : insérer `candidature` dans la table « inscriptions » de Supabase.
-    return Promise.resolve(candidature);
+    var sb = config.supabase || {};
+    if (!sb.url || !sb.anonKey) {
+      return Promise.reject(new Error('Supabase non configuré (js/config.js)'));
+    }
+    var headers = {
+      'apikey': sb.anonKey,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=minimal'
+    };
+    // Les anciennes clés « anon » (eyJ…) vont aussi dans Authorization ; les clés sb_publishable_ non.
+    if (sb.anonKey.indexOf('eyJ') === 0) headers['Authorization'] = 'Bearer ' + sb.anonKey;
+    return fetch(sb.url.replace(/\/$/, '') + '/rest/v1/inscriptions', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(Object.assign({ consentement: true }, candidature))
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (t) { throw new Error('Erreur ' + res.status + ' : ' + t); });
+      }
+      return candidature;
+    });
   }
 
   if (form) {
@@ -154,8 +174,9 @@
         $('#ok-course').textContent = candidature.parcours;
         form.hidden = true;
         ok.hidden = false;
-      }).catch(function () {
-        err.textContent = "L'envoi a échoué. Réessayez dans un instant.";
+      }).catch(function (e) {
+        if (window.console) console.error(e);
+        err.textContent = "L'envoi a échoué. Vérifiez votre connexion et réessayez dans un instant.";
       }).then(function () { btn.disabled = false; });
     });
 

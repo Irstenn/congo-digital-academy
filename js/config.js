@@ -9,7 +9,7 @@ window.CDA_CONFIG = {
     facebook: ''    // lien complet vers la page Facebook
   },
   supabase: {
-    url: '',        // à remplir plus tard
-    anonKey: ''     // clé publique « anon » (jamais la clé service_role)
+    url: 'https://yrltveiwekrlbfgqwwho.supabase.co',
+    anonKey: 'sb_publishable_QLfqaGzGwXGANvsFvMW8RQ_5l5kQi3F'  // clé publique (jamais la clé secret / service_role)
   }
 };
