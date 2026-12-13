@@ -53,7 +53,7 @@
     var adm = await db.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
     if (adm.error || !adm.data) { show('#view-denied'); return; }
     show('#view-dash');
-    await Promise.all([loadInscriptions(), loadOpps()]);
+    await Promise.all([loadInscriptions(), loadOpps(), loadMessages()]);
   }
 
   $('#login-form').addEventListener('submit', async function (e) {
@@ -150,7 +150,7 @@
   ['#f-search', '#f-statut', '#f-parcours'].forEach(function (s) {
     $(s).addEventListener('input', render);
   });
-  $('#refresh').addEventListener('click', function () { loadInscriptions().then(function () { toast('Liste à jour'); }); });
+  $('#refresh').addEventListener('click', function () { Promise.all([loadInscriptions(), loadMessages()]).then(function () { toast('Liste à jour'); }); });
 
   $('#list').addEventListener('change', async function (e) {
     var el = e.target;
@@ -205,6 +205,50 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
+  });
+
+  // ---------- Messages ----------
+  async function loadMessages() {
+    var res = await db.from('messages').select('*').order('created_at', { ascending: false });
+    var box = $('#msg-list');
+    if (res.error) {
+      box.innerHTML = '<p class="muted small">Table « messages » introuvable : exécutez supabase/messages.sql dans Supabase.</p>';
+      return;
+    }
+    var list = res.data || [];
+    var nonLus = list.filter(function (m) { return !m.traite; }).length;
+    $('#msg-count').textContent = nonLus ? nonLus + ' à traiter' : '';
+    box.innerHTML = list.length ? list.map(function (m) {
+      return '<article class="item msg' + (m.traite ? ' done' : '') + '" data-id="' + esc(m.id) + '">' +
+        '<div>' +
+          (m.traite ? '<span class="badge liste_attente">Traité</span>' : '<span class="badge">À traiter</span>') +
+          '<h3>' + esc(m.objet || 'Message') + ' — ' + esc(m.nom) + '</h3>' +
+          '<div class="meta"><span><a href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a></span>' +
+            (m.organisation ? '<span>' + esc(m.organisation) + '</span>' : '') +
+            '<span>Reçu le ' + esc(fmtDate(m.created_at)) + '</span></div>' +
+          '<p class="motiv">' + esc(m.message) + '</p>' +
+        '</div>' +
+        '<div class="side">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="traite" data-v="' + (m.traite ? '0' : '1') + '">' + (m.traite ? 'Marquer à traiter' : 'Marquer comme traité') + '</button>' +
+          '<button type="button" class="link-danger" data-act="del">Supprimer</button>' +
+        '</div>' +
+      '</article>';
+    }).join('') : '<p class="muted small">Aucun message pour le moment.</p>';
+  }
+
+  $('#msg-list').addEventListener('click', async function (e) {
+    var act = e.target.dataset.act;
+    if (!act) return;
+    var id = e.target.closest('.item').dataset.id;
+    var res;
+    if (act === 'traite') res = await db.from('messages').update({ traite: e.target.dataset.v === '1' }).eq('id', id);
+    if (act === 'del') {
+      if (!window.confirm('Supprimer ce message ?')) return;
+      res = await db.from('messages').delete().eq('id', id);
+    }
+    if (res && res.error) { toast('Erreur : ' + res.error.message); return; }
+    loadMessages();
+    toast('Enregistré');
   });
 
   // ---------- Opportunités ----------

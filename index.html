@@ -6,6 +6,18 @@
   <title>Congo Digital Academy — Apprends. Crée. Entreprends.</title>
   <meta name="description" content="Congo Digital Academy forme les jeunes du Congo-Brazzaville à la Data Science, la Business Intelligence et l'intelligence artificielle, en ligne et par la pratique.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://congodigitalacademy.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Congo Digital Academy">
+  <meta property="og:title" content="Congo Digital Academy — Apprends. Crée. Entreprends.">
+  <meta property="og:description" content="Formations en ligne en Data Science, Business Intelligence et IA pour les jeunes du Congo-Brazzaville. 70 % de pratique, un vrai projet à la fin.">
+  <meta property="og:url" content="https://congodigitalacademy.com/">
+  <meta property="og:image" content="https://congodigitalacademy.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B8A4A">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -185,11 +197,26 @@
       <p class="sub dark-ink">Le projet est porté par un fondateur issu d'un master en Data Science et Business, qui lance les premières formations en ligne depuis la France, avant l'ouverture d'un centre à Brazzaville.</p>
     </div>
     <div id="contact" class="contact">
-      <h3 class="h3">Contact</h3>
-      <p>E-mail : <a id="c-email" href="#">à renseigner</a></p>
-      <p>WhatsApp : <span id="c-whatsapp">à renseigner</span></p>
-      <p>LinkedIn : <a id="c-linkedin" href="#">à renseigner</a></p>
-      <p>Facebook : <a id="c-facebook" href="#">à renseigner</a></p>
+      <h3 class="h3">Nous écrire</h3>
+      <p>Entreprise, association, formateur ou membre de la diaspora : proposez une mission, un partenariat ou posez simplement une question.</p>
+      <form id="form-contact" novalidate>
+        <label>Nom<input name="nom" required maxlength="120" autocomplete="name"></label>
+        <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label>Organisation <span class="muted">(facultatif)</span><input name="organisation" maxlength="150"></label>
+        <label>Objet<select name="objet">
+          <option>Partenariat</option><option>Proposer une mission ou un stage</option><option>Devenir formateur</option><option>Question</option>
+        </select></label>
+        <label>Message<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+        <p class="form-error" id="contact-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+      </form>
+      <p class="form-ok" id="contact-ok" hidden>Merci, votre message est bien envoyé. Nous vous répondrons rapidement.</p>
+      <div class="contact-links">
+        <p hidden>E-mail : <a id="c-email" href="#"></a></p>
+        <p hidden>WhatsApp : <span id="c-whatsapp"></span></p>
+        <p hidden>LinkedIn : <a id="c-linkedin" href="#" target="_blank" rel="noopener"></a></p>
+        <p hidden>Facebook : <a id="c-facebook" href="#" target="_blank" rel="noopener"></a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -199,7 +226,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span>Apprendre aujourd'hui. Innover demain. Construire le Congo.</span>
-    <span><a href="confidentialite.html">Confidentialité</a> · © <span id="year">2026</span> Congo Digital Academy</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · © <span id="year">2026</span> Congo Digital Academy</span>
   </div>
 </footer>
 

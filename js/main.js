@@ -117,11 +117,17 @@
     if (!el || !href) return;
     el.textContent = text || href;
     el.href = href;
+    el.parentNode.hidden = false;
   }
   if (c.email) setLink('c-email', 'mailto:' + c.email, c.email);
-  if (c.whatsapp) { var w = $('#c-whatsapp'); if (w) w.textContent = c.whatsapp; }
-  setLink('c-linkedin', c.linkedin, 'Notre page LinkedIn');
-  setLink('c-facebook', c.facebook, 'Notre page Facebook');
+  if (c.whatsapp) {
+    var w = $('#c-whatsapp');
+    if (w) { w.textContent = c.whatsapp; w.parentNode.hidden = false; }
+  }
+  if (/^https?:\/\//.test(c.linkedin || '')) setLink('c-linkedin', c.linkedin, 'Notre page LinkedIn');
+  if (/^https?:\/\//.test(c.facebook || '')) setLink('c-facebook', c.facebook, 'Notre page Facebook');
+  var cl = $('.contact-links');
+  if (cl && !cl.querySelector('p:not([hidden])')) cl.hidden = true;
 
   var year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
@@ -133,8 +139,8 @@
   var ok = $('#form-ok');
   var err = $('#form-error');
 
-  // Envoie la candidature dans la table « inscriptions » de Supabase.
-  function envoyerCandidature(candidature) {
+  // Insère une ligne dans une table Supabase (sans pouvoir la relire : sécurité).
+  function sbInsert(table, row) {
     var sb = config.supabase || {};
     if (!sb.url || !sb.anonKey) {
       return Promise.reject(new Error('Supabase non configuré (js/config.js)'));
@@ -146,16 +152,20 @@
     };
     // Les anciennes clés « anon » (eyJ…) vont aussi dans Authorization ; les clés sb_publishable_ non.
     if (sb.anonKey.indexOf('eyJ') === 0) headers['Authorization'] = 'Bearer ' + sb.anonKey;
-    return fetch(sb.url.replace(/\/$/, '') + '/rest/v1/inscriptions', {
+    return fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + table, {
       method: 'POST',
       headers: headers,
-      body: JSON.stringify(Object.assign({ consentement: true }, candidature))
+      body: JSON.stringify(row)
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (t) { throw new Error('Erreur ' + res.status + ' : ' + t); });
       }
-      return candidature;
+      return row;
     });
+  }
+
+  function envoyerCandidature(candidature) {
+    return sbInsert('inscriptions', Object.assign({ consentement: true }, candidature));
   }
 
   if (form) {
@@ -198,6 +208,39 @@
       ok.hidden = true;
       form.hidden = false;
       form.querySelector('input').focus();
+    });
+  }
+
+  // ---- Formulaire de contact ----
+  var cform = $('#form-contact');
+  if (cform) {
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cerr = $('#contact-error');
+      cerr.textContent = '';
+      if (!cform.checkValidity()) {
+        cerr.textContent = 'Merci de renseigner votre nom, un e-mail valide et votre message.';
+        var bad = cform.querySelector(':invalid');
+        if (bad) bad.focus();
+        return;
+      }
+      var fd = new FormData(cform);
+      var msg = {
+        nom: String(fd.get('nom') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        organisation: String(fd.get('organisation') || '').trim() || null,
+        objet: String(fd.get('objet') || ''),
+        message: String(fd.get('message') || '').trim()
+      };
+      var b = cform.querySelector('button[type="submit"]');
+      b.disabled = true;
+      sbInsert('messages', msg).then(function () {
+        cform.hidden = true;
+        $('#contact-ok').hidden = false;
+      }).catch(function (e2) {
+        if (window.console) console.error(e2);
+        cerr.textContent = "L'envoi a échoué. Réessayez dans un instant.";
+      }).then(function () { b.disabled = false; });
     });
   }
 })();

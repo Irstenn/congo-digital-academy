@@ -157,6 +157,10 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px
 
 /* Contact & pied de page */
 .contact { background: var(--yellow-soft); border: 1px solid #F3E3A6; border-radius: 20px; padding: 32px; }
+.contact form { display: flex; flex-direction: column; gap: 12px; }
+.contact form .btn { align-self: flex-start; }
+.contact .form-ok { font-weight: 600; color: var(--blue-dark); }
+.contact-links { border-top: 1px solid #F3E3A6; padding-top: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
 .contact p { color: var(--ink-2); }
 .contact a { color: var(--blue); }
 .contact span { color: var(--ink); }

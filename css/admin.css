@@ -50,3 +50,5 @@ body.admin { background: var(--bg-soft); }
 .opp .acts { display: flex; gap: 14px; align-items: center; }
 
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; z-index: 20; }
+.item.msg.done { opacity: .65; }
+#msg-count:empty { display: none; }

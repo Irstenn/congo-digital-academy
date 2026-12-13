@@ -65,9 +65,11 @@ git push
 ## Étapes suivantes
 
 1. ✅ Site public
-2. ✅ Hébergement Netlify : https://congo-digital-academy.netlify.app
+2. ✅ Hébergement Netlify : https://congodigitalacademy.com
 3. ✅ Base de données Supabase (`supabase/schema.sql`)
-4. ✅ Espace d'administration : https://congo-digital-academy.netlify.app/admin
+4. ✅ Espace d'administration : https://congodigitalacademy.com/admin
+5. ✅ Notification e-mail à chaque candidature (`supabase/functions/notifier-inscription`)
+6. ✅ Formulaire de contact (`supabase/messages.sql`)
 
 ## Ajouter un administrateur
 
