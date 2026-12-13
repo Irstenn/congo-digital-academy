@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — Congo Digital Academy</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" width="36" height="36"><span>CDA · Administration</span></a>
+    <div class="nav-right">
+      <span id="who" class="muted small"></span>
+      <button type="button" id="logout" class="btn btn-ghost btn-sm" hidden>Se déconnecter</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+
+  <!-- Connexion -->
+  <section id="view-login" class="login-box" hidden>
+    <h1>Connexion</h1>
+    <p class="muted">Espace réservé à l'équipe de Congo Digital Academy.</p>
+    <form id="login-form">
+      <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+      <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Pas admin -->
+  <section id="view-denied" class="login-box" hidden>
+    <h1>Accès refusé</h1>
+    <p>Ce compte n'a pas les droits d'administration.</p>
+  </section>
+
+  <!-- Tableau de bord -->
+  <section id="view-dash" hidden>
+    <div class="dash-head">
+      <h1>Candidatures</h1>
+      <div class="dash-actions">
+        <button type="button" id="refresh" class="btn btn-ghost btn-sm">Actualiser</button>
+        <button type="button" id="export" class="btn btn-primary btn-sm">Exporter (Excel / CSV)</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="by-course" id="by-course"></div>
+
+    <div class="filters">
+      <label>Rechercher<input id="f-search" type="search" placeholder="Nom, e-mail, ville…"></label>
+      <label>Statut<select id="f-statut">
+        <option value="">Tous</option>
+        <option value="en_attente">En attente</option>
+        <option value="acceptee">Acceptée</option>
+        <option value="liste_attente">Liste d'attente</option>
+        <option value="refusee">Refusée</option>
+      </select></label>
+      <label>Parcours<select id="f-parcours"><option value="">Tous</option></select></label>
+    </div>
+
+    <p class="muted small" id="count"></p>
+    <div class="list" id="list"></div>
+
+    <h2 class="h2 opp-title">Opportunités publiées sur le site</h2>
+    <form id="opp-form" class="opp-form">
+      <label>Titre<input name="titre" required maxlength="150" placeholder="Stage data analyst — 3 mois"></label>
+      <label>Lien (facultatif)<input name="lien" type="url" maxlength="500" placeholder="https://…"></label>
+      <label class="full">Description (facultatif)<textarea name="texte" rows="2" maxlength="2000"></textarea></label>
+      <p class="form-error full" id="opp-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-sm">Publier l'opportunité</button>
+    </form>
+    <div class="list" id="opp-list"></div>
+  </section>
+
+  <p id="loading" class="muted">Chargement…</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

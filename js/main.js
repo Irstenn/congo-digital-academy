@@ -91,10 +91,23 @@
 
   // ---- Opportunités ----
   var opps = $('#opps');
-  if (opps && data.opportunites.length) {
-    opps.innerHTML = data.opportunites.map(function (o) {
-      return '<div class="opp"><strong>' + esc(o.titre) + '</strong><p class="muted">' + esc(o.texte || '') + '</p></div>';
+  function renderOpps(list) {
+    if (!opps || !list.length) return;
+    opps.innerHTML = list.map(function (o) {
+      var lien = /^https?:\/\//.test(o.lien || '') ? ' <a href="' + esc(o.lien) + '" target="_blank" rel="noopener">Voir l\'offre</a>' : '';
+      return '<div class="opp"><strong>' + esc(o.titre) + '</strong>' + lien + (o.texte ? '<p class="muted">' + esc(o.texte) + '</p>' : '') + '</div>';
     }).join('');
+  }
+  renderOpps(data.opportunites);
+  // Opportunités publiées depuis l'administration (Supabase)
+  var sbc = config.supabase || {};
+  if (opps && sbc.url && sbc.anonKey && window.fetch) {
+    var h = { apikey: sbc.anonKey };
+    if (sbc.anonKey.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + sbc.anonKey;
+    fetch(sbc.url.replace(/\/$/, '') + '/rest/v1/opportunites?select=titre,texte,lien&publie=eq.true&order=created_at.desc', { headers: h })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) { renderOpps(list || []); })
+      .catch(function () {});
   }
 
   // ---- Contact ----

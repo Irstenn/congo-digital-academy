@@ -65,6 +65,16 @@ git push
 ## Étapes suivantes
 
 1. ✅ Site public
-2. ⏳ Hébergement (Netlify ou Vercel, relié à ce dépôt GitHub)
-3. ⏳ Base de données Supabase : enregistrement des inscriptions
-4. ⏳ Espace d'administration privé
+2. ✅ Hébergement Netlify : https://congo-digital-academy.netlify.app
+3. ✅ Base de données Supabase (`supabase/schema.sql`)
+4. ✅ Espace d'administration : https://congo-digital-academy.netlify.app/admin
+
+## Ajouter un administrateur
+
+1. Supabase › Authentication › Users › Add user › Create new user (cocher « Auto Confirm User »).
+2. Supabase › SQL Editor :
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'adresse@exemple.com';
+```
