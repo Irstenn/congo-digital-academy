@@ -4,7 +4,7 @@
 
   var A, db, esc, toast;
   var $ = function (s) { return document.querySelector(s); };
-  var SITE = 'https://congodigitalacademy.com';
+  var SITE = location.origin.indexOf('http') === 0 ? location.origin : 'https://congodigitalacademy.com';
   var formations = [];
   var current = null;      // id de la formation ouverte
   var lecons = [];
@@ -318,8 +318,8 @@
     var box = $('#e-result');
     box.hidden = false;
     box.innerHTML = '<strong>' + (isNew ? 'Compte créé.' : 'Mot de passe réinitialisé.') + '</strong> Mot de passe provisoire : <code>' + esc(password) + '</code>' +
-      '<p class="small">Il ne sera plus affiché ensuite. Envoyez ce message à l\'étudiant (WhatsApp, e-mail) :</p>' +
-      '<textarea id="e-msg" rows="8" readonly>' + esc(msg) + '</textarea>' +
+      '<p class="small">Il ne sera plus affiché ensuite. Envoyez ce message à l\'étudiant (WhatsApp, e-mail). Vous pouvez le modifier avant de le copier :</p>' +
+      '<textarea id="e-msg" rows="8">' + esc(msg) + '</textarea>' +
       '<div class="row-actions"><button type="button" class="btn btn-primary btn-sm" id="e-copy">Copier le message</button>' +
       '<button type="button" class="btn btn-ghost btn-sm" id="e-close">Fermer</button></div>';
     $('#e-copy').addEventListener('click', function () {

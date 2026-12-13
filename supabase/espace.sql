@@ -89,6 +89,12 @@ drop policy if exists "lecons_admin_ecrire" on public.lecons;
 create policy "lecons_admin_ecrire" on public.lecons
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- La fonction « gerer-etudiant » utilise le rôle service_role : il lui faut ces droits
+-- (le projet n'accorde pas l'accès automatiquement aux nouvelles tables).
+grant select on public.admins to service_role;
+grant select on public.formations to service_role;
+grant select, insert, update, delete on public.etudiants to service_role;
+
 -- 6. Fichiers des cours (PDF…) : espace de stockage privé « cours » -------
 -- Chemin des fichiers : <formation_id>/<nom du fichier>
 insert into storage.buckets (id, name, public, file_size_limit)

@@ -49,7 +49,8 @@ Deno.serve(async (req) => {
   if (!token) return json({ error: "Non connecté" }, 401);
   const { data: who, error: whoErr } = await db.auth.getUser(token);
   if (whoErr || !who?.user) return json({ error: "Session invalide" }, 401);
-  const { data: adm } = await db.from("admins").select("user_id").eq("user_id", who.user.id).maybeSingle();
+  const { data: adm, error: admErr } = await db.from("admins").select("user_id").eq("user_id", who.user.id).maybeSingle();
+  if (admErr) return json({ error: "Droits manquants pour la fonction (exécutez les « grant … to service_role » de espace.sql) : " + admErr.message }, 500);
   if (!adm) return json({ error: "Réservé aux administrateurs" }, 403);
 
   let body: Record<string, unknown>;
