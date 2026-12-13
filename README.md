@@ -10,7 +10,7 @@ Site de Congo Digital Academy : formations en Data Science, Business Intelligenc
 congo-digital-academy/
 ├── index.html            page d'accueil (toutes les sections)
 ├── confidentialite.html  page confidentialité
-├── css/style.css         styles (palette blanc + bleu électrique)
+├── css/style.css         styles (couleurs du Congo, version claire)
 ├── js/config.js          VOS RÉGLAGES : coordonnées de contact, clés Supabase (plus tard)
 ├── js/data.js            contenu : formations, projets, opportunités
 ├── js/main.js            fonctionnement : onglets, menu mobile, formulaire
@@ -32,7 +32,7 @@ Puis ouvrir http://localhost:8000. `Ctrl + C` pour arrêter.
 
 - **Coordonnées de contact** : `js/config.js`
 - **Formations, projets, opportunités** : `js/data.js`
-- **Couleurs** : les variables en haut de `css/style.css` (`--blue`, `--ink`…)
+- **Couleurs** : les variables en haut de `css/style.css` (`--blue` = vert principal, `--yellow`, `--red`…)
 
 ## Mettre le site sur GitHub (première fois)
 
