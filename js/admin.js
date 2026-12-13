@@ -53,6 +53,8 @@
     var adm = await db.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
     if (adm.error || !adm.data) { show('#view-denied'); return; }
     show('#view-dash');
+    window.CDA_ADMIN = { db: db, esc: esc, toast: toast, fmtDate: fmtDate, session: session };
+    document.dispatchEvent(new CustomEvent('cda:admin-ready'));
     await Promise.all([loadInscriptions(), loadOpps(), loadMessages()]);
   }
 
@@ -296,6 +298,22 @@
     loadOpps();
     toast('Enregistré');
   });
+
+  // ---------- Onglets ----------
+  var tabs = document.querySelectorAll('.tabs-admin [data-tab]');
+  function openTab(name) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === name)); });
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = p.id !== 'tab-' + name; });
+    document.dispatchEvent(new CustomEvent('cda:tab', { detail: name }));
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      openTab(t.dataset.tab);
+      try { history.replaceState(null, '', '#' + t.dataset.tab); } catch (e) {}
+    });
+  });
+  var h = (location.hash || '').slice(1);
+  if (h && document.getElementById('tab-' + h)) openTab(h);
 
   start();
 })();

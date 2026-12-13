@@ -44,44 +44,87 @@
 
   <!-- Tableau de bord -->
   <section id="view-dash" hidden>
-    <div class="dash-head">
-      <h1>Candidatures</h1>
-      <div class="dash-actions">
-        <button type="button" id="refresh" class="btn btn-ghost btn-sm">Actualiser</button>
-        <button type="button" id="export" class="btn btn-primary btn-sm">Exporter (Excel / CSV)</button>
+    <nav class="tabs-admin" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" data-tab="candidatures" aria-selected="true">Candidatures</button>
+      <button type="button" role="tab" data-tab="messages" aria-selected="false">Messages <span id="msg-count" class="badge"></span></button>
+      <button type="button" role="tab" data-tab="formations" aria-selected="false">Formations &amp; cours</button>
+      <button type="button" role="tab" data-tab="etudiants" aria-selected="false">Étudiants</button>
+      <button type="button" role="tab" data-tab="opportunites" aria-selected="false">Opportunités</button>
+    </nav>
+
+    <!-- Candidatures -->
+    <div class="tab-panel" id="tab-candidatures">
+      <div class="dash-head">
+        <h1>Candidatures</h1>
+        <div class="dash-actions">
+          <button type="button" id="refresh" class="btn btn-ghost btn-sm">Actualiser</button>
+          <button type="button" id="export" class="btn btn-primary btn-sm">Exporter (Excel / CSV)</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="by-course" id="by-course"></div>
+      <div class="filters">
+        <label>Rechercher<input id="f-search" type="search" placeholder="Nom, e-mail, ville…"></label>
+        <label>Statut<select id="f-statut">
+          <option value="">Tous</option>
+          <option value="en_attente">En attente</option>
+          <option value="acceptee">Acceptée</option>
+          <option value="liste_attente">Liste d'attente</option>
+          <option value="refusee">Refusée</option>
+        </select></label>
+        <label>Parcours<select id="f-parcours"><option value="">Tous</option></select></label>
+      </div>
+      <p class="muted small" id="count"></p>
+      <div class="list" id="list"></div>
+    </div>
+
+    <!-- Messages -->
+    <div class="tab-panel" id="tab-messages" hidden>
+      <div class="dash-head"><h1>Messages reçus</h1></div>
+      <div class="list" id="msg-list"></div>
+    </div>
+
+    <!-- Formations & cours -->
+    <div class="tab-panel" id="tab-formations" hidden>
+      <div class="dash-head">
+        <h1>Formations &amp; cours</h1>
+        <div class="dash-actions"><button type="button" id="f-new" class="btn btn-primary btn-sm">Nouvelle formation</button></div>
+      </div>
+      <p class="muted small" id="f-setup" hidden>Les tables de l'espace étudiant n'existent pas encore : exécutez <code>supabase/espace.sql</code> dans Supabase › SQL Editor.</p>
+      <div class="split">
+        <div class="list" id="f-list"></div>
+        <div id="f-detail" class="panel"><p class="muted">Choisissez une formation pour modifier sa fiche et ses cours.</p></div>
       </div>
     </div>
 
-    <div class="stats" id="stats"></div>
-    <div class="by-course" id="by-course"></div>
-
-    <div class="filters">
-      <label>Rechercher<input id="f-search" type="search" placeholder="Nom, e-mail, ville…"></label>
-      <label>Statut<select id="f-statut">
-        <option value="">Tous</option>
-        <option value="en_attente">En attente</option>
-        <option value="acceptee">Acceptée</option>
-        <option value="liste_attente">Liste d'attente</option>
-        <option value="refusee">Refusée</option>
-      </select></label>
-      <label>Parcours<select id="f-parcours"><option value="">Tous</option></select></label>
+    <!-- Étudiants -->
+    <div class="tab-panel" id="tab-etudiants" hidden>
+      <div class="dash-head"><h1>Étudiants</h1></div>
+      <form id="e-form" class="opp-form">
+        <label>Prénom<input name="prenom" required maxlength="80"></label>
+        <label>Nom<input name="nom" required maxlength="80"></label>
+        <label>E-mail<input name="email" type="email" required maxlength="200"></label>
+        <label>Formation<select name="formation_id" id="e-formation" required></select></label>
+        <p class="form-error full" id="e-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-sm">Donner accès à l'espace étudiant</button>
+      </form>
+      <div id="e-result" class="panel result" hidden></div>
+      <div class="filters one"><label>Rechercher<input id="e-search" type="search" placeholder="Nom, e-mail…"></label></div>
+      <div class="list" id="e-list"></div>
     </div>
 
-    <p class="muted small" id="count"></p>
-    <div class="list" id="list"></div>
-
-    <h2 class="h2 opp-title">Messages reçus <span id="msg-count" class="badge"></span></h2>
-    <div class="list" id="msg-list"></div>
-
-    <h2 class="h2 opp-title">Opportunités publiées sur le site</h2>
-    <form id="opp-form" class="opp-form">
-      <label>Titre<input name="titre" required maxlength="150" placeholder="Stage data analyst — 3 mois"></label>
-      <label>Lien (facultatif)<input name="lien" type="url" maxlength="500" placeholder="https://…"></label>
-      <label class="full">Description (facultatif)<textarea name="texte" rows="2" maxlength="2000"></textarea></label>
-      <p class="form-error full" id="opp-error" role="alert"></p>
-      <button type="submit" class="btn btn-primary btn-sm">Publier l'opportunité</button>
-    </form>
-    <div class="list" id="opp-list"></div>
+    <!-- Opportunités -->
+    <div class="tab-panel" id="tab-opportunites" hidden>
+      <div class="dash-head"><h1>Opportunités publiées sur le site</h1></div>
+      <form id="opp-form" class="opp-form">
+        <label>Titre<input name="titre" required maxlength="150" placeholder="Stage data analyst — 3 mois"></label>
+        <label>Lien (facultatif)<input name="lien" type="url" maxlength="500" placeholder="https://…"></label>
+        <label class="full">Description (facultatif)<textarea name="texte" rows="2" maxlength="2000"></textarea></label>
+        <p class="form-error full" id="opp-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-sm">Publier l'opportunité</button>
+      </form>
+      <div class="list" id="opp-list"></div>
+    </div>
   </section>
 
   <p id="loading" class="muted">Chargement…</p>
@@ -92,5 +135,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/admin-cours.js"></script>
 </body>
 </html>

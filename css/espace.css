@@ -1,0 +1,23 @@
+/* Espace étudiant */
+#view-cours .dash-head { align-items: flex-end; }
+#view-cours .dash-head label { min-width: 220px; }
+.progress { display: flex; align-items: center; gap: 12px; margin: 20px 0 8px; }
+.progress-bar { flex: 1; max-width: 420px; height: 12px; background: var(--blue-soft); border-radius: 6px; overflow: hidden; }
+#c-bar { height: 12px; width: 0; background: var(--blue); border-radius: 6px; transition: width .3s; }
+.semaine { margin-top: 28px; }
+.semaine > h2 { font-size: 22px; margin-bottom: 12px; }
+.semaine > h2 span { color: var(--blue); }
+.cours { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+.cours summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; align-items: center; gap: 12px; font-weight: 600; min-height: 44px; }
+.cours summary::-webkit-details-marker { display: none; }
+.cours summary::before { content: ''; width: 10px; height: 10px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(-45deg); flex: none; transition: transform .15s; }
+.cours[open] summary::before { transform: rotate(45deg); }
+.cours summary .done-dot { margin-left: auto; font-size: 13px; color: var(--blue-dark); font-weight: 600; }
+.cours-body { padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.texte { white-space: pre-wrap; color: var(--ink-2); line-height: 1.65; overflow-wrap: anywhere; }
+.cours-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.final-box { margin-top: 28px; background: var(--yellow-soft); border-color: #F3E3A6; }
+.empty-week { color: var(--ink-2); font-size: 15px; background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 14px 18px; }
+.video { max-width: 860px; }

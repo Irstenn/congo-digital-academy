@@ -70,6 +70,14 @@ git push
 4. ✅ Espace d'administration : https://congodigitalacademy.com/admin
 5. ✅ Notification e-mail à chaque candidature (`supabase/functions/notifier-inscription`)
 6. ✅ Formulaire de contact (`supabase/messages.sql`)
+7. ✅ Espace étudiant : https://congodigitalacademy.com/espace (`supabase/espace.sql`, fonction `gerer-etudiant`)
+
+## Gérer les cours (depuis /admin)
+
+- **Formations & cours** : créer ou modifier une formation (elle apparaît sur le site), puis ajouter ses cours
+  semaine par semaine (vidéo YouTube non répertoriée, texte, fichier PDF).
+- **Étudiants** : donner accès à un étudiant (prénom, nom, e-mail, formation). Un mot de passe provisoire
+  s'affiche avec un message prêt à envoyer par WhatsApp. L'étudiant le change à sa première connexion.
 
 ## Ajouter un administrateur
 

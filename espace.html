@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Espace étudiant — Congo Digital Academy</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/espace.css">
+</head>
+<body class="admin">
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Espace étudiant</span></a>
+    <div class="nav-right">
+      <span id="who" class="muted small"></span>
+      <button type="button" id="pw-open" class="btn btn-ghost btn-sm" hidden>Changer mon mot de passe</button>
+      <button type="button" id="logout" class="btn btn-ghost btn-sm" hidden>Se déconnecter</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+
+  <section id="view-login" class="login-box" hidden>
+    <h1>Bienvenue</h1>
+    <p class="muted">Connectez-vous avec l'e-mail et le mot de passe reçus de Congo Digital Academy.</p>
+    <form id="login-form">
+      <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+      <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+    <p class="small muted">Mot de passe oublié ? Écrivez-nous via le formulaire « Nous écrire » du <a href="index.html#contact">site</a> : nous vous en enverrons un nouveau.</p>
+  </section>
+
+  <section id="view-pw" class="login-box" hidden>
+    <h1>Changer mon mot de passe</h1>
+    <form id="pw-form">
+      <label>Nouveau mot de passe (8 caractères minimum)<input name="p1" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label>Confirmer<input name="p2" type="password" required minlength="8" autocomplete="new-password"></label>
+      <p class="form-error" id="pw-error" role="alert"></p>
+      <div class="row-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <button type="button" id="pw-cancel" class="btn btn-ghost">Annuler</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-none" class="login-box" hidden>
+    <h1>Aucune formation pour l'instant</h1>
+    <p>Votre compte n'est encore inscrit à aucune formation. Si vous pensez qu'il s'agit d'une erreur, contactez l'équipe via le <a href="index.html#contact">site</a>.</p>
+  </section>
+
+  <section id="view-cours" hidden>
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow" id="c-tag"></p>
+        <h1 id="c-titre"></h1>
+      </div>
+      <label id="c-switch-wrap" hidden>Formation<select id="c-switch"></select></label>
+    </div>
+    <p class="sub dark-ink" id="c-desc"></p>
+    <div class="progress"><div class="progress-bar"><div id="c-bar"></div></div><span id="c-prog" class="small"></span></div>
+    <div id="c-weeks"></div>
+    <div class="panel final-box" id="c-projet" hidden></div>
+  </section>
+
+  <p id="loading" class="muted">Chargement…</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/espace.js"></script>
+</body>
+</html>

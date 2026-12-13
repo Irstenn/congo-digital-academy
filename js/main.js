@@ -44,14 +44,14 @@
         '<p class="tag">' + esc(f.tag) + '</p>' +
         '<h3>' + esc(f.titre) + '</h3>' +
         '<p>' + esc(f.description) + '</p>' +
-        '<p class="meta">Outils : ' + esc(f.outils) + '</p>' +
+        (f.outils ? '<p class="meta">Outils : ' + esc(f.outils) + '</p>' : '') +
         '<p class="meta">Durée : ' + f.semaines.length + ' semaines, en ligne</p>' +
       '</div>' +
       '<div class="weeks">' +
         f.semaines.map(function (t, i) {
           return '<div class="week"><b>Sem. ' + (i + 1) + '</b><span>' + esc(t) + '</span></div>';
         }).join('') +
-        '<div class="final"><strong>Projet final</strong> — ' + esc(f.projet) + '</div>' +
+        (f.projet ? '<div class="final"><strong>Projet final</strong> — ' + esc(f.projet) + '</div>' : '') +
       '</div>';
   }
   if (tabs && course) {
@@ -68,11 +68,34 @@
 
   // ---- Liste des parcours dans le formulaire ----
   var select = $('#select-parcours');
-  if (select) {
+  function fillSelect() {
+    if (!select) return;
     select.innerHTML = data.formations.map(function (f) {
       return '<option value="' + esc(f.titre) + '">' + esc(f.titre) + '</option>';
     }).join('');
   }
+  fillSelect();
+
+  // ---- Catalogue à jour depuis l'administration (Supabase) ----
+  (function () {
+    var sb = config.supabase || {};
+    if (!sb.url || !sb.anonKey || !window.fetch) return;
+    var h = { apikey: sb.anonKey };
+    if (sb.anonKey.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + sb.anonKey;
+    fetch(sb.url.replace(/\/$/, '') + '/rest/v1/formations?select=id,titre,tag,outils,description,semaines,projet&publie=eq.true&order=ordre.asc', { headers: h })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (list) {
+        if (!list || !list.length) return;
+        data.formations = list.map(function (f) {
+          return { id: f.id, titre: f.titre, tag: f.tag || '', outils: f.outils || '', description: f.description || '',
+                   semaines: Array.isArray(f.semaines) ? f.semaines : [], projet: f.projet || '' };
+        });
+        current = 0;
+        if (tabs && course) renderCourse();
+        fillSelect();
+      })
+      .catch(function () {});
+  })();
 
   // ---- Projets ----
   var icons = {

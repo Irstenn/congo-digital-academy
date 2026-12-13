@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin.html
+Disallow: /espace
+Disallow: /espace.html
 
 Sitemap: https://congodigitalacademy.com/sitemap.xml

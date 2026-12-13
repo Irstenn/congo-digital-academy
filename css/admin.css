@@ -52,3 +52,30 @@ body.admin { background: var(--bg-soft); }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; z-index: 20; }
 .item.msg.done { opacity: .65; }
 #msg-count:empty { display: none; }
+
+/* Onglets */
+.tabs-admin { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.tabs-admin button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 14px; font: 600 15px Inter, sans-serif; color: var(--ink-2); cursor: pointer; min-height: 44px; }
+.tabs-admin button[aria-selected="true"] { color: var(--blue-dark); border-bottom-color: var(--blue); }
+.tabs-admin .badge:empty { display: none; }
+
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.panel h2 { font-size: 22px; margin-bottom: 8px; }
+.panel h3 { font-size: 17px; margin: 18px 0 8px; }
+.split { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.f-item { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; font: 15px Inter, sans-serif; color: var(--ink); min-height: 44px; }
+.f-item[aria-current="true"] { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.f-item small { display: block; color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid2 .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.lecon { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.lecon + .lecon { margin-top: 8px; }
+.week-title { font-weight: 700; margin: 16px 0 8px; color: var(--blue-dark); }
+.result { background: var(--yellow-soft); border-color: #F3E3A6; margin: 12px 0; }
+.result code { font-size: 18px; background: #fff; padding: 4px 8px; border-radius: 6px; }
+.filters.one { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+.check-inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+.check-inline input { width: 20px; min-height: 20px; height: 20px; accent-color: var(--blue); }
