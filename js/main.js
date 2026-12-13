@@ -1,0 +1,169 @@
+// Congo Digital Academy — scripts du site public
+(function () {
+  'use strict';
+
+  var data = window.CDA_DATA || { formations: [], projets: [], opportunites: [] };
+  var config = window.CDA_CONFIG || { contact: {} };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function $(sel) { return document.querySelector(sel); }
+
+  // ---- Menu mobile ----
+  var menuBtn = $('.menu-btn');
+  var menu = $('#menu');
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        menu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // ---- Formations : onglets + programme ----
+  var tabs = $('#tabs');
+  var course = $('#course');
+  var current = 0;
+
+  function renderCourse() {
+    var f = data.formations[current];
+    if (!f) return;
+    tabs.innerHTML = data.formations.map(function (c, i) {
+      return '<button type="button" class="tab" role="tab" data-i="' + i + '" aria-selected="' + (i === current) + '">' + esc(c.titre) + '</button>';
+    }).join('');
+    course.innerHTML =
+      '<div class="course-info">' +
+        '<p class="tag">' + esc(f.tag) + '</p>' +
+        '<h3>' + esc(f.titre) + '</h3>' +
+        '<p>' + esc(f.description) + '</p>' +
+        '<p class="meta">Outils : ' + esc(f.outils) + '</p>' +
+        '<p class="meta">Durée : ' + f.semaines.length + ' semaines, en ligne</p>' +
+      '</div>' +
+      '<div class="weeks">' +
+        f.semaines.map(function (t, i) {
+          return '<div class="week"><b>Sem. ' + (i + 1) + '</b><span>' + esc(t) + '</span></div>';
+        }).join('') +
+        '<div class="final"><strong>Projet final</strong> — ' + esc(f.projet) + '</div>' +
+      '</div>';
+  }
+  if (tabs && course) {
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.tab');
+      if (!b) return;
+      current = Number(b.dataset.i);
+      renderCourse();
+      var again = tabs.querySelector('[data-i="' + current + '"]');
+      if (again) again.focus();
+    });
+    renderCourse();
+  }
+
+  // ---- Liste des parcours dans le formulaire ----
+  var select = $('#select-parcours');
+  if (select) {
+    select.innerHTML = data.formations.map(function (f) {
+      return '<option value="' + esc(f.titre) + '">' + esc(f.titre) + '</option>';
+    }).join('');
+  }
+
+  // ---- Projets ----
+  var icons = {
+    leaf: '<path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    doc: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/>'
+  };
+  var projects = $('#projects');
+  if (projects) {
+    projects.innerHTML = data.projets.map(function (p) {
+      return '<div class="card line"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        (icons[p.icone] || icons.chart) + '</svg></span><h3>' + esc(p.titre) + '</h3><p>' + esc(p.texte) + '</p></div>';
+    }).join('');
+  }
+
+  // ---- Opportunités ----
+  var opps = $('#opps');
+  if (opps && data.opportunites.length) {
+    opps.innerHTML = data.opportunites.map(function (o) {
+      return '<div class="opp"><strong>' + esc(o.titre) + '</strong><p class="muted">' + esc(o.texte || '') + '</p></div>';
+    }).join('');
+  }
+
+  // ---- Contact ----
+  var c = config.contact || {};
+  function setLink(id, href, text) {
+    var el = document.getElementById(id);
+    if (!el || !href) return;
+    el.textContent = text || href;
+    el.href = href;
+  }
+  if (c.email) setLink('c-email', 'mailto:' + c.email, c.email);
+  if (c.whatsapp) { var w = $('#c-whatsapp'); if (w) w.textContent = c.whatsapp; }
+  setLink('c-linkedin', c.linkedin, 'Notre page LinkedIn');
+  setLink('c-facebook', c.facebook, 'Notre page Facebook');
+
+  var year = $('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  // ---- Formulaire d'inscription ----
+  // Pour l'instant la candidature n'est envoyée nulle part : elle sera enregistrée
+  // dans Supabase à l'étape « base de données » (fonction envoyerCandidature).
+  var form = $('#form-inscription');
+  var ok = $('#form-ok');
+  var err = $('#form-error');
+
+  function envoyerCandidature(candidature) {
+    // TODO étape base de données : insérer `candidature` dans la table « inscriptions » de Supabase.
+    return Promise.resolve(candidature);
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.textContent = '';
+      if (!form.checkValidity()) {
+        var bad = form.querySelector(':invalid');
+        err.textContent = 'Merci de remplir les champs obligatoires (prénom, nom, e-mail valide) et d\'accepter la confidentialité.';
+        if (bad) bad.focus();
+        return;
+      }
+      var fd = new FormData(form);
+      var candidature = {
+        prenom: String(fd.get('prenom') || '').trim(),
+        nom: String(fd.get('nom') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        whatsapp: String(fd.get('whatsapp') || '').trim(),
+        ville: String(fd.get('ville') || '').trim(),
+        age: fd.get('age') ? Number(fd.get('age')) : null,
+        parcours: String(fd.get('parcours') || ''),
+        situation: String(fd.get('situation') || ''),
+        motivation: String(fd.get('motivation') || '').trim()
+      };
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      envoyerCandidature(candidature).then(function () {
+        $('#ok-name').textContent = candidature.prenom;
+        $('#ok-course').textContent = candidature.parcours;
+        form.hidden = true;
+        ok.hidden = false;
+      }).catch(function () {
+        err.textContent = "L'envoi a échoué. Réessayez dans un instant.";
+      }).then(function () { btn.disabled = false; });
+    });
+
+    $('#form-again').addEventListener('click', function () {
+      form.reset();
+      ok.hidden = true;
+      form.hidden = false;
+      form.querySelector('input').focus();
+    });
+  }
+})();

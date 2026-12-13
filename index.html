@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Congo Digital Academy — Apprends. Crée. Entreprends.</title>
+  <meta name="description" content="Congo Digital Academy forme les jeunes du Congo-Brazzaville à la Data Science, la Business Intelligence et l'intelligence artificielle, en ligne et par la pratique.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#accueil" class="brand">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span>Congo Digital Academy</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="menu" class="menu">
+      <a href="#formations">Formations</a>
+      <a href="#methode">Méthode</a>
+      <a href="#projets">Projets</a>
+      <a href="#opportunites">Opportunités</a>
+      <a href="#apropos">À propos</a>
+      <a href="#inscription" class="btn btn-primary btn-sm">S'inscrire</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="accueil" class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">La plateforme numérique des talents congolais</p>
+      <h1>Apprends. Crée. Entreprends.</h1>
+      <p class="lead">Des formations en Data Science, Business Intelligence et intelligence artificielle, gratuites ou à faible coût, pour les jeunes du Congo-Brazzaville. On apprend en construisant de vrais projets, pour son pays, sans être obligé de le quitter.</p>
+      <div class="actions">
+        <a href="#inscription" class="btn btn-primary">Rejoindre la première promotion</a>
+        <a href="#formations" class="btn btn-ghost">Voir les formations</a>
+      </div>
+      <p class="small muted">Cours en ligne · 30 % de théorie, 70 % de pratique · un projet concret à la fin</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 440" role="img" aria-label="Un ordinateur portable affichant un tableau de bord de données">
+        <circle cx="400" cy="120" r="110" fill="#E8ECFF"/>
+        <rect x="300" y="250" width="190" height="150" rx="24" fill="#2346FF"/>
+        <rect x="60" y="80" width="360" height="230" rx="14" fill="#0E1424"/>
+        <rect x="76" y="96" width="328" height="198" rx="6" fill="#ffffff"/>
+        <rect x="92" y="112" width="120" height="12" rx="6" fill="#2346FF"/>
+        <rect x="92" y="132" width="80" height="8" rx="4" fill="#CBD2E6"/>
+        <rect x="100" y="236" width="22" height="42" rx="3" fill="#9AABFF"/>
+        <rect x="132" y="216" width="22" height="62" rx="3" fill="#6F86FF"/>
+        <rect x="164" y="196" width="22" height="82" rx="3" fill="#4A66FF"/>
+        <rect x="196" y="176" width="22" height="102" rx="3" fill="#2346FF"/>
+        <rect x="228" y="158" width="22" height="120" rx="3" fill="#0E1424"/>
+        <line x1="92" y1="278" x2="262" y2="278" stroke="#0E1424" stroke-width="2"/>
+        <circle cx="336" cy="204" r="46" fill="none" stroke="#E8ECFF" stroke-width="18"/>
+        <circle cx="336" cy="204" r="46" fill="none" stroke="#2346FF" stroke-width="18" stroke-dasharray="202 289" transform="rotate(-90 336 204)"/>
+        <text x="336" y="211" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700" fill="#0E1424">70 %</text>
+        <path d="M30 310 H450 L476 340 H4 Z" fill="#1C2540"/>
+        <text x="318" y="372" font-family="Inter, sans-serif" font-size="15" fill="#ffffff" font-weight="600">import pandas</text>
+        <text x="318" y="394" font-family="Inter, sans-serif" font-size="15" fill="#D6DDFF">df.describe()</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="h2 narrow">Former une nouvelle génération de talents capables de construire le Congo de demain.</h2>
+    <div class="grid4">
+      <div class="card soft"><h3>Former</h3><p>Initier les jeunes aux technologies d'aujourd'hui : données, IA, programmation.</p></div>
+      <div class="card soft"><h3>Professionnaliser</h3><p>Transmettre des compétences recherchées par les entreprises, avec un portfolio à la clé.</p></div>
+      <div class="card soft"><h3>Entreprendre</h3><p>Accompagner celles et ceux qui veulent créer leur propre activité numérique.</p></div>
+      <div class="card soft"><h3>Innover</h3><p>Développer des solutions technologiques pensées pour les réalités du Congo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formations" class="section dark">
+  <div class="wrap">
+    <h2 class="h2">Trois parcours pour la première promotion</h2>
+    <p class="sub">Choisissez un parcours pour voir son programme. Chaque parcours se termine par un projet réel, présenté devant la promotion.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Parcours"></div>
+    <div class="course" id="course" role="tabpanel" aria-live="polite"></div>
+    <p class="soon-title">Prochainement</p>
+    <div class="chips">
+      <span>Cybersécurité</span><span>Développement web et mobile</span><span>Robotique et électronique</span><span>Marketing digital et création</span><span>Énergie solaire</span>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="section">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">On apprend en faisant</h2>
+      <p class="sub dark-ink">Pas de cours magistraux interminables : chaque notion est tout de suite mise en pratique. À la fin, chaque apprenant repart avec une réalisation qu'il a lui-même construite et qu'il peut montrer à un employeur ou à un client.</p>
+      <div class="bars">
+        <div class="bar"><span>Théorie</span><div class="track"><div class="fill ink" style="width:30%">30 %</div></div></div>
+        <div class="bar"><span>Pratique</span><div class="track"><div class="fill" style="width:70%">70 %</div></div></div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Inscription</strong> — formulaire en ligne, puis réunion de présentation.</span></li>
+      <li><b>2</b><span><strong>Sessions en direct</strong> sur Google Meet, supports PDF et exercices.</span></li>
+      <li><b>3</b><span><strong>Entraide</strong> au quotidien dans le groupe WhatsApp de la promotion.</span></li>
+      <li><b>4</b><span><strong>Projet final</strong> sur des données publiques congolaises, présenté à la promotion.</span></li>
+      <li><b>5</b><span><strong>Attestation de réussite</strong> interne et projet ajouté au portfolio.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="projets" class="section soft-bg">
+  <div class="wrap">
+    <h2 class="h2">Des projets utiles au Congo</h2>
+    <p class="sub dark-ink">Exemples de sujets proposés aux apprenants. Les réalisations de la première promotion seront publiées ici.</p>
+    <div class="grid4" id="projects"></div>
+  </div>
+</section>
+
+<section id="opportunites" class="section">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">Opportunités</h2>
+      <p class="sub dark-ink">Stages, missions et emplois proposés par des entreprises, des associations et des professionnels de la diaspora seront partagés ici avec les apprenants.</p>
+      <div id="opps" class="opps"><p class="muted">Aucune opportunité publiée pour le moment.</p></div>
+      <p class="sub dark-ink">Vous êtes une entreprise ou un professionnel et vous voulez proposer une mission, intervenir comme formateur ou devenir partenaire ?</p>
+      <a href="#contact" class="btn btn-primary">Devenir partenaire</a>
+    </div>
+    <div>
+      <h3 class="h3">Notre feuille de route</h3>
+      <div class="road">
+        <div><i style="background:#2346FF"></i><div><strong>Phase 1 — En ligne, depuis la France</strong><p>Première promotion de 10 apprenants, cours testés et améliorés.</p></div></div>
+        <div><i style="background:#6F86FF"></i><div><strong>Phase 2 — Brazzaville</strong><p>Un premier centre physique, puis Pointe-Noire et Dolisie.</p></div></div>
+        <div><i style="background:#0E1424"></i><div><strong>Phase 3 — Afrique centrale</strong><p>Une plateforme en ligne ouverte aux jeunes de toute la sous-région.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inscription" class="section blue">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">Rejoindre la première promotion</h2>
+      <p class="sub">10 places, en ligne. Ouvert aux jeunes de 16 à 30 ans, étudiants, jeunes diplômés et demandeurs d'emploi. Aucun prérequis en programmation : la motivation suffit.</p>
+      <p class="small">Les attestations délivrées sont des attestations de réussite internes, pas des diplômes reconnus par l'État.</p>
+    </div>
+    <div class="form-card">
+      <form id="form-inscription" novalidate>
+        <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
+        <label>Nom<input name="nom" required autocomplete="family-name"></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" placeholder="+242 …" autocomplete="tel"></label>
+        <label>Ville<input name="ville" placeholder="Brazzaville"></label>
+        <label>Âge<input name="age" type="number" min="14" max="60" inputmode="numeric"></label>
+        <label class="full">Parcours souhaité<select name="parcours" id="select-parcours"></select></label>
+        <label class="full">Situation<select name="situation">
+          <option>Élève ou étudiant</option><option>Jeune diplômé</option><option>En recherche d'emploi</option><option>En activité</option>
+        </select></label>
+        <label class="full">Pourquoi voulez-vous suivre cette formation ? <span class="muted">(facultatif)</span><textarea name="motivation" rows="3"></textarea></label>
+        <label class="check full"><input type="checkbox" name="consentement" required> J'accepte que mes informations soient utilisées pour traiter ma candidature (<a href="confidentialite.html">confidentialité</a>).</label>
+        <p class="form-error full" id="form-error" role="alert"></p>
+        <button type="submit" class="btn btn-dark full">Envoyer ma candidature</button>
+      </form>
+      <div id="form-ok" class="form-ok" hidden>
+        <h3>Merci <span id="ok-name"></span> !</h3>
+        <p>Votre demande pour le parcours « <span id="ok-course"></span> » est bien notée. Nous vous contacterons pour la réunion de présentation.</p>
+        <button type="button" class="btn btn-ghost-dark" id="form-again">Nouvelle inscription</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apropos" class="section">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">À propos</h2>
+      <p class="sub dark-ink">Congo Digital Academy est née d'une conviction : un jeune Congolais doit pouvoir apprendre une technologie, fabriquer quelque chose, créer son entreprise et participer au développement de son pays sans être obligé de le quitter.</p>
+      <p class="sub dark-ink">Le projet est porté par un fondateur issu d'un master en Data Science et Business, qui lance les premières formations en ligne depuis la France, avant l'ouverture d'un centre à Brazzaville.</p>
+    </div>
+    <div id="contact" class="contact">
+      <h3 class="h3">Contact</h3>
+      <p>E-mail : <a id="c-email" href="#">à renseigner</a></p>
+      <p>WhatsApp : <span id="c-whatsapp">à renseigner</span></p>
+      <p>LinkedIn : <a id="c-linkedin" href="#">à renseigner</a></p>
+      <p>Facebook : <a id="c-facebook" href="#">à renseigner</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Apprendre aujourd'hui. Innover demain. Construire le Congo.</span>
+    <span><a href="confidentialite.html">Confidentialité</a> · © <span id="year">2026</span> Congo Digital Academy</span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
