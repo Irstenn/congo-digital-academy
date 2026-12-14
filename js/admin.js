@@ -91,6 +91,15 @@
     render();
   }
 
+  function accesHtml(r) {
+    if (r.statut !== 'acceptee') return '';
+    var E = window.CDA_ETUDIANTS;
+    var deja = E ? E.acces(r.email) : [];
+    if (deja.indexOf(r.parcours) !== -1) return '<p class="acces-ok">✓ Accès à l\'espace étudiant envoyé</p>';
+    return '<button type="button" class="btn btn-primary btn-sm" data-act="acces">Donner accès à l\'espace étudiant</button>' +
+      '<p class="muted small" style="margin:0">Crée son compte et lui envoie ses identifiants par e-mail.</p>';
+  }
+
   function render() {
     // Statistiques
     var counts = { total: all.length, en_attente: 0, acceptee: 0, liste_attente: 0, refusee: 0 };
@@ -143,6 +152,7 @@
             return '<option value="' + k + '"' + (k === r.statut ? ' selected' : '') + '>' + STATUTS[k] + '</option>';
           }).join('') + '</select></label>' +
           '<label>Notes internes<textarea data-act="notes" placeholder="Visible uniquement par vous">' + esc(r.notes_admin || '') + '</textarea></label>' +
+          accesHtml(r) +
           '<button type="button" class="link-danger" data-act="delete">Supprimer</button>' +
         '</div>' +
       '</article>';
@@ -168,10 +178,37 @@
     var row = all.find(function (r) { return r.id === id; });
     if (row) Object.assign(row, patch);
     if (patch.statut) render();
-    toast('Enregistré');
+    toast(patch.statut === 'acceptee' ? 'Acceptée — vous pouvez maintenant lui donner accès' : 'Enregistré');
   });
 
+  document.addEventListener('cda:etudiants', function () { if (all.length) render(); });
+
   $('#list').addEventListener('click', async function (e) {
+    if (e.target.dataset.act === 'acces') {
+      var card = e.target.closest('.item');
+      var c = all.find(function (r) { return r.id === card.dataset.id; });
+      if (!c || !window.CDA_ETUDIANTS) return;
+      if (!window.confirm('Créer l\'accès de ' + c.prenom + ' ' + c.nom + ' à « ' + c.parcours + ' » et lui envoyer ses identifiants par e-mail (' + c.email + ') ?')) return;
+      e.target.disabled = true;
+      e.target.textContent = 'Envoi…';
+      try {
+        var res = await window.CDA_ETUDIANTS.donnerAcces(c);
+        var d = res.data;
+        var info = document.createElement('div');
+        info.className = 'acces-result';
+        info.innerHTML = d.email_envoye
+          ? '<strong>✓ Accès créé, e-mail envoyé à ' + esc(c.email) + '.</strong>'
+          : '<strong>Accès créé.</strong> ⚠️ E-mail non envoyé' + (d.mot_de_passe ? ' — mot de passe provisoire : <code>' + esc(d.mot_de_passe) + '</code>' : '');
+        if (res.whatsapp) info.innerHTML += ' <a href="' + esc(res.whatsapp) + '" target="_blank" rel="noopener">Envoyer aussi par WhatsApp</a>';
+        card.querySelector('.side').appendChild(info);
+        toast(d.email_envoye ? 'Identifiants envoyés par e-mail à ' + c.email : 'E-mail non envoyé : identifiants affichés dans l\'onglet Étudiants');
+      } catch (ex) {
+        toast(ex.message);
+        e.target.disabled = false;
+        e.target.textContent = 'Donner accès à l\'espace étudiant';
+      }
+      return;
+    }
     if (e.target.dataset.act !== 'delete') return;
     var id = e.target.closest('.item').dataset.id;
     var row = all.find(function (r) { return r.id === id; });

@@ -284,7 +284,30 @@
     if (res.error) { $('#e-list').innerHTML = '<p class="muted small">Exécutez d\'abord <code>supabase/espace.sql</code> dans Supabase.</p>'; return; }
     etudiants = res.data || [];
     renderEtudiants();
+    document.dispatchEvent(new CustomEvent('cda:etudiants'));
   }
+
+  // ---------- Accès depuis une candidature acceptée ----------
+  window.CDA_ETUDIANTS = {
+    // formations auxquelles cet e-mail a déjà accès (titres)
+    acces: function (email) {
+      var e = String(email || '').toLowerCase();
+      return etudiants.filter(function (r) { return String(r.email || '').toLowerCase() === e; }).map(function (r) {
+        var f = formations.find(function (x) { return x.id === r.formation_id; });
+        return f ? f.titre : r.formation_id;
+      });
+    },
+    donnerAcces: async function (c) {
+      var f = formations.find(function (x) { return x.titre === c.parcours; });
+      if (!f) throw new Error('Aucune formation « ' + c.parcours + ' » dans Formations & cours. Créez-la ou donnez l\'accès depuis l\'onglet Étudiants.');
+      var data = await callFn({ action: 'ajouter', prenom: c.prenom, nom: c.nom, email: c.email, formation_id: f.id });
+      // E-mail non parti : on garde les identifiants affichés dans l'onglet Étudiants
+      if (data.mot_de_passe && !data.email_envoye) showCredentials(c.prenom, c.email, data.mot_de_passe, true, false, c.whatsapp);
+      await loadEtudiants();
+      var texte = data.mot_de_passe ? messageAcces(c.prenom, c.email, data.mot_de_passe, true) : '';
+      return { data: data, formation: f.titre, whatsapp: texte ? lienWhatsApp(c.whatsapp, texte) : '' };
+    }
+  };
 
   function renderEtudiants() {
     var q = ($('#e-search').value || '').trim().toLowerCase();
@@ -310,17 +333,34 @@
   }
   $('#e-search').addEventListener('input', function () { renderEtudiants(); });
 
-  function showCredentials(prenom, email, password, isNew) {
-    var msg = 'Bonjour ' + prenom + ',\n\n' +
+  function messageAcces(prenom, email, password, isNew) {
+    return 'Bonjour ' + prenom + ',\n\n' +
       (isNew ? 'Ton accès à l\'espace étudiant de Congo Digital Academy est prêt.' : 'Voici ton nouveau mot de passe pour l\'espace étudiant de Congo Digital Academy.') + '\n\n' +
       'Adresse : ' + SITE + '/espace\nE-mail : ' + email + '\nMot de passe provisoire : ' + password + '\n\n' +
       'Pense à choisir ton propre mot de passe dès ta première connexion (bouton « Changer mon mot de passe »).';
+  }
+  function lienWhatsApp(numero, texte) {
+    var n = String(numero || '').trim();
+    if (!n) return '';
+    var digits = n.replace(/[^0-9]/g, '');
+    if (n.indexOf('00') === 0) digits = digits.slice(2);
+    if (!(n.charAt(0) === '+' || n.indexOf('00') === 0) || digits.length < 8) return '';
+    return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(texte);
+  }
+
+  function showCredentials(prenom, email, password, isNew, emailEnvoye, whatsapp) {
+    var msg = messageAcces(prenom, email, password, isNew);
+    var wa = lienWhatsApp(whatsapp, msg);
     var box = $('#e-result');
     box.hidden = false;
-    box.innerHTML = '<strong>' + (isNew ? 'Compte créé.' : 'Mot de passe réinitialisé.') + '</strong> Mot de passe provisoire : <code>' + esc(password) + '</code>' +
-      '<p class="small">Il ne sera plus affiché ensuite. Envoyez ce message à l\'étudiant (WhatsApp, e-mail). Vous pouvez le modifier avant de le copier :</p>' +
+    box.innerHTML = (emailEnvoye
+        ? '<strong>✓ E-mail envoyé automatiquement à ' + esc(email) + '</strong> avec ses identifiants. '
+        : '<strong>' + (isNew ? 'Compte créé.' : 'Mot de passe réinitialisé.') + '</strong> ⚠️ L\'e-mail n\'a pas pu être envoyé : transmettez le message ci-dessous. ') +
+      'Mot de passe provisoire : <code>' + esc(password) + '</code>' +
+      '<p class="small">Si besoin, vous pouvez aussi lui envoyer ce message par WhatsApp (modifiable) :</p>' +
       '<textarea id="e-msg" rows="8">' + esc(msg) + '</textarea>' +
       '<div class="row-actions"><button type="button" class="btn btn-primary btn-sm" id="e-copy">Copier le message</button>' +
+      (wa ? '<a class="btn btn-ghost btn-sm" id="e-wa" target="_blank" rel="noopener" href="' + esc(wa) + '">Envoyer par WhatsApp</a>' : '') +
       '<button type="button" class="btn btn-ghost btn-sm" id="e-close">Fermer</button></div>';
     $('#e-copy').addEventListener('click', function () {
       var t = $('#e-msg');
@@ -329,6 +369,8 @@
         try { document.execCommand('copy'); toast('Message copié'); } catch (e) { toast('Sélectionnez le texte et copiez-le'); }
       });
     });
+    var waBtn = $('#e-wa');
+    if (waBtn) $('#e-msg').addEventListener('input', function () { waBtn.href = lienWhatsApp(whatsapp, $('#e-msg').value); });
     $('#e-close').addEventListener('click', function () { box.hidden = true; box.innerHTML = ''; });
   }
 
@@ -361,8 +403,8 @@
       var data = await callFn(body);
       e.target.reset();
       fillFormationSelect();
-      if (data.mot_de_passe) showCredentials(body.prenom, body.email, data.mot_de_passe, true);
-      else { $('#e-result').hidden = true; toast('Compte existant : formation ajoutée'); }
+      if (data.mot_de_passe) showCredentials(body.prenom, body.email, data.mot_de_passe, true, data.email_envoye, '');
+      else { $('#e-result').hidden = true; toast('Compte existant : formation ajoutée' + (data.email_envoye ? ' (e-mail envoyé)' : '')); }
       loadEtudiants();
     } catch (ex) {
       err.textContent = ex.message;
@@ -387,7 +429,7 @@
       if (!window.confirm('Générer un nouveau mot de passe pour ' + (u.prenom || 'cet étudiant') + ' ? L\'ancien ne fonctionnera plus.')) return;
       try {
         var data = await callFn({ action: 'reinitialiser', user_id: uid });
-        showCredentials(u.prenom || '', u.email || '', data.mot_de_passe, false);
+        showCredentials(u.prenom || '', u.email || '', data.mot_de_passe, false, data.email_envoye, '');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (ex) { toast(ex.message); }
     }

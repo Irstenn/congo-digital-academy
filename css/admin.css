@@ -79,3 +79,6 @@ body.admin { background: var(--bg-soft); }
 .filters.one { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
 .check-inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
 .check-inline input { width: 20px; min-height: 20px; height: 20px; accent-color: var(--blue); }
+.acces-ok { margin: 0; color: var(--blue-dark); font-weight: 600; font-size: 14px; }
+.acces-result { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.acces-result code { background: #fff; padding: 2px 6px; border-radius: 4px; }
