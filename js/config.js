@@ -3,7 +3,7 @@
 // Les clés Supabase seront ajoutées à l'étape « base de données ».
 window.CDA_CONFIG = {
   contact: {
-    email: 'irstennbam@gmail.com',   // à remplacer par contact@congodigitalacademy.com plus tard
+    email: '',      // laisser vide pour ne pas afficher d'adresse (ex. 'contact@congodigitalacademy.com' plus tard)
     whatsapp: '',   // ex. '+242 06 000 00 00'
     linkedin: '',   // lien complet vers la page LinkedIn
     facebook: ''    // lien complet vers la page Facebook
